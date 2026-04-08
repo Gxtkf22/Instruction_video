@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учебное видео — современный инструмент эффективного урока</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8edf5 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(120deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+        }
+
+        /* Section styles */
+        .section {
+            background: white;
+            border-radius: 18px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            border-color: #e0e0e0;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            background: linear-gradient(120deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.4em;
+        }
+
+        /* Formats block */
+        .formats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .format-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+            border-radius: 14px;
+            padding: 25px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .format-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            border-left-color: #764ba2;
+        }
+
+        .format-card i {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .format-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        /* List styles - ИСПРАВЛЕНО! */
+        ul {
+            padding-left: 30px;
+            margin: 15px 0;
+            list-style: none; /* Убираем стандартные маркеры */
+        }
+
+        li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Benefits grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .benefit-item {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #90caf9;
+        }
+
+        .benefit-item i {
+            font-size: 2rem;
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+
+        .benefit-item strong {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #0d47a1;
+            margin-top: 8px;
+        }
+
+        /* Services table */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid #ffd54f;
+            box-shadow: 0 4px 15px rgba(255, 213, 79, 0.2);
+        }
+
+        .service-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            color: #5d4037;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-card a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .service-card a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .service-card ul {
+            margin-top: 15px;
+        }
+
+        /* Tips section - ИСПРАВЛЕНО! */
+        .tips-list {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 14px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 2px solid #81c784;
+            list-style: none; /* Убираем маркеры */
+        }
+
+        .tips-list li {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+            list-style: none; /* Убираем маркеры */
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .tips-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 5px;
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Course section */
+        .course-section {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            border: 3px solid #f06292;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, #d81b60 0%, transparent 70%);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .course-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .course-title {
+            color: #c2185b !important;
+            border-bottom-color: #f06292 !important;
+        }
+
+        .course-title i {
+            background: linear-gradient(120deg, #d81b60 0%, #880e4f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .course-description {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #f06292;
+        }
+
+        .course-goals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .goal-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #f06292;
+            font-weight: 600;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .goal-item::before {
+            content: '✓';
+            position: absolute;
+            left: 5px;
+            color: #d81b60;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .course-button {
+            display: inline-block;
+            background: linear-gradient(120deg, #d81b60 0%, #880e4f 100%);
+            color: white !important;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.4);
+        }
+
+        .course-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.6);
+        }
+
+        .course-button i {
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        .footer-note {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #666;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-video"></i> Учебное видео: современный инструмент эффективного урока</h1>
+                <p class="subtitle">
+                    Учебное видео — это формат образовательного контента, который позволяет объяснять, демонстрировать и закреплять материал с помощью визуального и аудиального восприятия.
+                </p>
+            </div>
+        </div>
+
+        <!-- What is it -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> Что такое учебное видео</h2>
+            <p>
+                Сегодня это не просто дополнительный инструмент, а важная часть современной образовательной среды, где <span class="highlight">внимание учащихся</span>, <span class="highlight">наглядность</span> и <span class="highlight">доступность материала</span> играют ключевую роль.
+            </p>
+        </div>
+
+        <!-- Formats -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-th-large"></i> Форматы учебного видео</h2>
+            <p>Существует несколько основных форматов учебного видео:</p>
+            
+            <div class="formats-grid">
+                <div class="format-card">
+                    <i class="fas fa-desktop"></i>
+                    <h3>Скринкаст</h3>
+                    <p>Запись экрана с пояснениями преподавателя</p>
+                </div>
+                <div class="format-card">
+                    <i class="fas fa-images"></i>
+                    <h3>Видеопрезентация</h3>
+                    <p>Озвученные слайды с визуальной поддержкой</p>
+                </div>
+                <div class="format-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Видеолекция</h3>
+                    <p>Объяснение темы с участием преподавателя</p>
+                </div>
+                <div class="format-card">
+                    <i class="fas fa-film"></i>
+                    <h3>Анимированный ролик</h3>
+                    <p>Визуализация сложных понятий через графику</p>
+                </div>
+            </div>
+            
+            <p style="margin-top: 25px;">
+                Каждый из этих форматов помогает решать конкретные педагогические задачи и может использоваться как отдельно, так и в системе.
+            </p>
+        </div>
+
+        <!-- Usage -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> Как использовать учебное видео на уроке</h2>
+            <p>Учебное видео легко встраивается в образовательный процесс и расширяет возможности преподавателя:</p>
+            
+            <ul>
+                <li><strong>Объяснение нового материала</strong> — делает сложные темы понятнее за счёт визуализации</li>
+                <li><strong>Перевёрнутый класс</strong> — учащиеся изучают тему дома, а на уроке выполняют практику</li>
+                <li><strong>Закрепление знаний</strong> — возможность повторного просмотра</li>
+                <li><strong>Индивидуализация обучения</strong> — каждый ученик работает в своём темпе</li>
+                <li><strong>Дистанционное и смешанное обучение</strong> — видео становится основой подачи материала</li>
+            </ul>
+            
+            <p style="margin-top: 20px; font-weight: 600; color: #667eea;">
+                <i class="fas fa-star"></i> Видео не заменяет учителя, но усиливает его возможности.
+            </p>
+        </div>
+
+        <!-- Benefits -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> Преимущества учебного видео</h2>
+            <p>Использование видео даёт ощутимые результаты уже на практике:</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <i class="fas fa-heart"></i>
+                    <p>Повышается вовлечённость учащихся</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-brain"></i>
+                    <p>Снижается сложность восприятия новых тем</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-clock"></i>
+                    <p>Экономится время на объяснение</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-eye"></i>
+                    <p>Материал становится более наглядным</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-redo"></i>
+                    <p>Можно возвращаться к теме в любое время</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-users"></i>
+                    <p>Удобно работать с разным уровнем подготовки</p>
+                </div>
+            </div>
+            
+            <p style="margin-top: 25px; text-align: center; font-style: italic; color: #666;">
+                Учитель получает инструмент, который работает «после урока».
+            </p>
+        </div>
+
+        <!-- Services -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-tools"></i> Сервисы для создания учебного видео</h2>
+            <p style="margin-bottom: 20px;">
+                <strong style="color: #d32f2f;">Важно:</strong> педагогам стоит выбирать инструменты, которые просты, стабильны и не требуют технических обходных решений. Все сервисы работают в РФ, доступны без VPN.
+            </p>
+            
+            <div class="services-container">
+                <div class="service-card">
+                    <h3><i class="fas fa-desktop"></i> Запись экрана (скринкасты)</h3>
+                    <p><strong>OBS Studio</strong></p>
+                    <a href="https://obsproject.com/ru" target="_blank">https://obsproject.com/ru</a>
+                    <ul>
+                        <li>Полностью бесплатный</li>
+                        <li>Без ограничений по времени</li>
+                        <li>Без водяных знаков</li>
+                        <li>Поддерживает запись экрана, звука и камеры</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><em>Подходит как для простых записей, так и для более продвинутых видеоуроков</em></p>
+                </div>
+                
+                <div class="service-card">
+                    <h3><i class="fas fa-mouse-pointer"></i> Быстрые скринкасты</h3>
+                    <p><strong>Apowersoft Free Online Screen Recorder</strong></p>
+                    <a href="https://www.apowersoft.com/free-online-screen-recorder" target="_blank">Сайт сервиса</a>
+                    <ul>
+                        <li>Работает прямо в браузере</li>
+                        <li>Бесплатный доступ</li>
+                        <li>Подходит для быстрых записей</li>
+                        <li>Не требует установки сложного ПО</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><em>Хороший вариант для начинающих</em></p>
+                </div>
+                
+                <div class="service-card">
+                    <h3><i class="fas fa-slideshare"></i> Видеопрезентации</h3>
+                    <p><strong>Microsoft PowerPoint</strong></p>
+                    <ul>
+                        <li>Доступен большинству педагогов</li>
+                        <li>Позволяет записывать озвучку и видео</li>
+                        <li>Работает без интернета</li>
+                        <li>Простой и понятный интерфейс</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><em>Один из самых надёжных инструментов для создания учебного видео</em></p>
+                </div>
+                
+                <div class="service-card">
+                    <h3><i class="fas fa-video"></i> Видеолекции и запись занятий</h3>
+                    <p><strong>Яндекс Телемост</strong></p>
+                    <a href="https://telemost.yandex.ru" target="_blank">https://telemost.yandex.ru</a>
+                    <ul>
+                        <li>Российский сервис</li>
+                        <li>Работает стабильно без ограничений</li>
+                        <li>Возможность записи встреч</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3><i class="fas fa-broadcast-tower"></i> Дистанционное обучение</h3>
+                    <p><strong>VK Видео / VK Звонки</strong></p>
+                    <ul>
+                        <li>Доступны без ограничений в РФ</li>
+                        <li>Можно проводить трансляции и сохранять записи</li>
+                        <li>Удобны для дистанционного обучения</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3><i class="fas fa-cut"></i> Простой монтаж видео</h3>
+                    <p><strong>Clipchamp</strong></p>
+                    <a href="https://clipchamp.com/ru/" target="_blank">https://clipchamp.com/ru/</a>
+                    <ul>
+                        <li>Уже установлен на многих компьютерах</li>
+                        <li>Подходит для базового монтажа</li>
+                        <li>Простой интерфейс</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><em>Достаточно для большинства учебных задач</em></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Что важно знать учителю при создании учебного видео</h2>
+            <p>Даже самый простой инструмент даст хороший результат, если соблюдать базовые принципы:</p>
+            
+            <ul class="tips-list">
+                <li><strong>Чёткая цель</strong> — зачем создаётся видео</li>
+                <li><strong>Краткость</strong> — лучше несколько коротких роликов, чем один длинный</li>
+                <li><strong>Качество звука</strong> — важнее идеальной картинки</li>
+                <li><strong>Структура</strong> — логичное и последовательное объяснение</li>
+                <li><strong>Наглядность</strong> — примеры, схемы, выделения</li>
+                <li><strong>Темп речи</strong> — комфортный для восприятия</li>
+                <li><strong>Активизация</strong> — вопросы, задания, паузы</li>
+            </ul>
+            
+            <p style="margin-top: 25px; text-align: center; font-size: 1.2rem; font-weight: 600; color: #d32f2f;">
+                <i class="fas fa-bullseye"></i> Главное — не техника, а методика.
+            </p>
+        </div>
+
+        <!-- Course -->
+        <div class="section course-section">
+            <div class="course-content">
+                <h2 class="section-title course-title"><i class="fas fa-award"></i> Практико-ориентированный курс</h2>
+                
+                <div class="course-description">
+                    <p>
+                        Освоить создание учебного видео самостоятельно возможно, но это требует времени, проб и ошибок. При этом у педагога не всегда есть возможность долго разбираться в технических нюансах.
+                    </p>
+                    <p style="margin-top: 15px; font-weight: 600;">
+                        Именно поэтому был разработан практико-ориентированный курс:
+                    </p>
+                    <p style="font-size: 1.3rem; font-weight: 700; color: #880e4f; margin-top: 10px; text-align: center;">
+                        «Создание учебного видео: скринкаст, видеопрезентация, видеолекция, анимированный видеоролик 2.0»
+                    </p>
+                </div>
+                
+                <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                    <strong>Этот курс — не про теорию, а про результат.</strong>
+                </p>
+                
+                <p>В процессе обучения вы:</p>
+                
+                <ul class="course-goals">
+                    <li>разберётесь в форматах учебного видео</li>
+                    <li>научитесь создавать видео с нуля</li>
+                    <li>освоите доступные и работающие инструменты</li>
+                    <li>получите готовые алгоритмы и шаблоны</li>
+                    <li>создадите собственные учебные материалы</li>
+                </ul>
+                
+                <p style="margin-top: 25px; font-size: 1.1rem; text-align: center;">
+                    <strong>Уже в процессе обучения у вас появятся готовые видео для ваших уроков.</strong>
+                </p>
+                
+                <div style="text-align: center;">
+                    <a href="https://on-skills.ru/videoai" target="_blank" class="course-button">
+                        <i class="fas fa-rocket"></i> Перейти к курсу
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-note">
+            <p>Документ подготовлен на основе методических материалов для педагогов</p>
+        </div>
+    </div>
+</body>
+</html>
